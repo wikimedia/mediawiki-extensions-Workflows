@@ -38,6 +38,9 @@
 					width: 35,
 					valueParser: function ( val ) {
 						return val ? 'alert' : '';
+					},
+					exportValue: function ( val ) {
+						return val ? 'true' : 'false';
 					}
 				},
 				title: {
@@ -78,6 +81,10 @@
 							$layout.append( $( val[ i ] ).css( { display: 'block' } ) );
 						}
 						return new OO.ui.HtmlSnippet( $layout );
+					},
+					// Values are user page links, export all names, not just the first three
+					exportValue: function ( val ) {
+						return ( val || [] ).map( ( link ) => new OO.ui.HtmlSnippet( link ) );
 					}
 				},
 				state: {
@@ -108,113 +115,9 @@
 				}
 			},
 			store: this.store,
-			provideExportData: function () {
-				const dfd = $.Deferred();
-				workflows.list.filtered( {
-					filter: {
-						active: { type: 'boolean', operator: 'eq', value: true },
-						assigned_to_me: { type: 'boolean', operator: 'eq', value: true }
-					},
-					sort: {
-						page_prefixed_text: {
-							direction: 'ASC'
-						}
-					},
-					limit: -1
-				} ).done( ( response ) => {
-					const $table = $( '<table>' );
-					let $row = $( '<tr>' );
-					let $cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-workflow-type-label' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-section-page' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-initiator-column' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-section-assignee' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-state-column' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-start-time-column' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-last-time-column' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-start-time-raw-column' ).text() );
-					$row.append( $cell );
-
-					$cell = $( '<td>' );
-					$cell.append( mw.message( 'workflows-ui-overview-details-last-time-raw-column' ).text() );
-					$row.append( $cell );
-
-					$table.append( $row );
-
-					for ( const id in response.workflows || {} ) {
-						if ( !Object.prototype.hasOwnProperty.call( response.workflows, id ) ) {
-							continue;
-						}
-						const record = response.workflows[ id ];
-						$row = $( '<tr>' );
-
-						$cell = $( '<td>' );
-						$cell.append( record.title );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.page_prefixed_text );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.initiator || '' );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( ( record.assignee || [] ).join( ',' ) );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.state );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.start_formatted );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.last_formatted );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.start_ts );
-						$row.append( $cell );
-
-						$cell = $( '<td>' );
-						$cell.append( record.last_ts );
-						$row.append( $cell );
-
-						$table.append( $row );
-					}
-
-					dfd.resolve( '<table>' + $table.html() + '</table>' );
-				} ).fail( () => {
-					dfd.reject( 'Failed to load data' );
-				} );
-
-				return dfd.promise();
-			}
+			// Export all rows matching the current filters and sorting, with the visible columns
+			provideExportData: () => this.grid.getExportData(),
+			showExportCount: true
 		};
 
 		const grid = new OOJSPlus.ui.data.GridWidget( gridCfg );
