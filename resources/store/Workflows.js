@@ -20,13 +20,16 @@ workflows.store.Workflows.prototype.doLoadData = function () {
 	} ).done(
 		( response ) => {
 			if ( !response.hasOwnProperty( 'workflows' ) ) {
+				dfd.reject();
 				return;
 			}
 
 			response.results = response.workflows;
 			dfd.resolve( this.processResponse( response ) );
 		}
-	);
+	).fail( ( e ) => {
+		dfd.reject( e );
+	} );
 
 	return dfd.promise();
 };
