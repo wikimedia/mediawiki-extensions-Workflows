@@ -859,7 +859,8 @@
 				"workflows-ui-meta-noworkflows-help"
 			],
 			"dependencies": [
-				"ext.workflows.bootstrap"
+				"ext.workflows.bootstrap",
+				"mediawiki.jqueryMsg"
 			]
 		},
 		"ext.workflows.mixin.SignedActivity": {
