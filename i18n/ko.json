@@ -20,7 +20,7 @@
 	"workflows-ui-starter-action-done": "시작",
 	"workflows-ui-starter-action-back": "다른 항목 선택",
 	"workflows-ui-starter-action-cancel": "취소",
-	"workflows-ui-starter-init-form-fail": "초기화 폼을 검색할 수 없습니다",
+	"workflows-ui-starter-init-form-fail": "초기화 폼을 가져올 수 없습니다",
 	"workflows-ui-action-start": "워크플로 시작",
 	"log-name-ext-workflows": "워크플로",
 	"logentry-ext-workflows-uservote-yes": "사용자 투표: $1님이 $3 문서에 '예'를 {{GENDER:$2|투표했습니다}}",

@@ -25,5 +25,7 @@
 	"workflows-ui-dialog-action-back": "پچھوں",
 	"workflows-ui-dialog-action-next": "اڳلا",
 	"workflows-ui-meta-noworkflows-yes": "جیا",
-	"workflows-ui-meta-noworkflows-no": "کو"
+	"workflows-ui-meta-noworkflows-no": "کو",
+	"workflows-uto-type-label": "کم دی چال",
+	"workflows-uto-type-item-label": "کم دی چال"
 }
