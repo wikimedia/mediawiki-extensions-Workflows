@@ -391,8 +391,8 @@
 	"workflows-ui-meta-noworkflows-no": "否",
 	"workflows-ui-meta-noworkflows-label": "自动工作流执行",
 	"workflows-ui-meta-noworkflows-help": "您可以指定是否允许在该页面上执行自动工作流。",
-	"workflows-droplet-myopenworkflows-name": "我开启的工作流",
-	"workflows-droplet-myopenworkflows-description": "显示分配给当前用户的已开启工作流列表",
+	"workflows-droplet-myopenworkflows-name": "我未完成的工作流",
+	"workflows-droplet-myopenworkflows-description": "显示分配给当前用户的未完成工作流列表",
 	"workflows-tag-myopenworkflows-anon": "您必须登录才能查看您的工作流。",
 	"workflows-tag-myopenworkflows-empty": "您没有打开的工作流。",
 	"workflows-tag-myopenworkflows-unknown": "未知工作流",
@@ -409,5 +409,9 @@
 	"workflows-sign-activity-no-post-body": "此页面只能在工作流上下文中请求",
 	"workflows-sign-activity-invalid-request-body": "收到无效的请求参数。请重试。",
 	"workflows-sign-activity-invalid-user": "您未被分配到此活动",
-	"workflows-activity-vote-not-signed": "完成此活动前必须进行身份验证"
+	"workflows-activity-vote-not-signed": "完成此活动前必须进行身份验证",
+	"workflows-uto-droplet-mytasks": "我未完成的工作流",
+	"workflows-uto-droplet-mytasks-desc": "显示当前用户被分配的所有未完成工作流。",
+	"workflows-uto-type-label": "工作流",
+	"workflows-uto-type-item-label": "工作流"
 }
