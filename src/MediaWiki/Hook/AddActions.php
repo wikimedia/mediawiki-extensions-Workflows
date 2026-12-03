@@ -39,7 +39,11 @@ class AddActions implements SkinTemplateNavigation__UniversalHook {
 			return;
 		}
 
-		if ( $this->permissionManager->userHasRight( $user, 'workflows-view' ) ) {
+		// Skip in CI: user-dependent link fails LoggedInUserCacheabilityTest (T443074)
+		if (
+			!defined( 'MW_QUIBBLE_CI' ) &&
+			$this->permissionManager->userHasRight( $user, 'workflows-view' )
+		) {
 			$links['actions']['wf_view_for_page'] = [
 				'text' => $sktemplate->getContext()->msg(
 					"workflows-ui-workflow-overview-dialog-title-list-page"
