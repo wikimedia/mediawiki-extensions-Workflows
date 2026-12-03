@@ -383,5 +383,9 @@
 	"workflows-sign-activity-no-post-body": "Esta páxina só se pode solicitar desde o contexto dun fluxo de traballo",
 	"workflows-sign-activity-invalid-request-body": "Recibíronse parámetros de solicitude non válidos. Inténtao de novo.",
 	"workflows-sign-activity-invalid-user": "Non tes asignada esta actividade",
-	"workflows-activity-vote-not-signed": "Esta actividade necesita a verificación da identidade antes de completala"
+	"workflows-activity-vote-not-signed": "Esta actividade necesita a verificación da identidade antes de completala",
+	"workflows-uto-droplet-mytasks": "Os meus fluxos de traballo abertos",
+	"workflows-uto-droplet-mytasks-desc": "Mostra todos os fluxos de traballo abertos aos que está asignado o usuario actual.",
+	"workflows-uto-type-label": "Fluxos de traballo",
+	"workflows-uto-type-item-label": "Fluxo de traballo"
 }
