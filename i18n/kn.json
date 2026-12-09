@@ -8,5 +8,10 @@
 	"workflows-ui-overview-details-page-context-page": "ಪುಟ",
 	"workflows-ui-overview-grid-filter-state-all": "ಎಲ್ಲಾ",
 	"workflows-ui-overview-grid-filter-state-active": "ಸಕ್ರಿಯ",
-	"workflows-ui-trigger-field-name": "ಹೆಸರು"
+	"workflows-ui-trigger-field-name": "ಹೆಸರು",
+	"workflows-ui-starter-action-cancel": "ರದ್ದುಮಾಡಿ",
+	"workflows-ui-task-completion-action-cancel": "ರದ್ದುಮಾಡಿ",
+	"workflows-ui-overview-details-action-reason": "ಕಾರಣ",
+	"workflows-ui-action-cancel": "ರದ್ದುಮಾಡಿ",
+	"workflows-ui-trigger-action-create": "ಉಳಿಸಿ"
 }
