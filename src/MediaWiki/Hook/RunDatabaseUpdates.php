@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\Workflows\MediaWiki\Hook;
 
 use MediaWiki\Extension\Workflows\MediaWiki\Maintenance\CreateDefaultTriggersPage;
+use MediaWiki\Extension\Workflows\MediaWiki\Maintenance\PopulateWorkflowsStateActor;
 use MediaWiki\Extension\Workflows\MediaWiki\Maintenance\UpdateLegacyAssignees;
 use MediaWiki\Extension\Workflows\MediaWiki\Maintenance\UpdateWorkflowState;
 use MediaWiki\Installer\Hook\LoadExtensionSchemaUpdatesHook;
@@ -44,6 +45,12 @@ class RunDatabaseUpdates implements LoadExtensionSchemaUpdatesHook {
 			"$dir/db/$dbType/workflows_state_column_name_patch.sql"
 		);
 
+		$updater->addExtensionField(
+			'workflows_state',
+			'wfs_initiator_actor',
+			"$dir/db/$dbType/workflows_state_actor_patch.sql"
+		);
+
 		$updater->addPostDatabaseUpdateMaintenance(
 			CreateDefaultTriggersPage::class
 		);
@@ -54,6 +61,10 @@ class RunDatabaseUpdates implements LoadExtensionSchemaUpdatesHook {
 
 		$updater->addPostDatabaseUpdateMaintenance(
 			UpdateLegacyAssignees::class
+		);
+
+		$updater->addPostDatabaseUpdateMaintenance(
+			PopulateWorkflowsStateActor::class
 		);
 	}
 }

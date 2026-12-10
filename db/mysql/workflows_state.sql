@@ -7,9 +7,11 @@ CREATE TABLE /*_*/workflows_state (
   wfs_state VARBINARY(255) NOT NULL,
   wfs_last_event VARBINARY(255) NOT NULL,
   wfs_initiator INT DEFAULT NULL,
+  wfs_initiator_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   wfs_assignees LONGTEXT DEFAULT NULL,
   wfs_touched BINARY(14) DEFAULT NULL,
   wfs_started BINARY(14) DEFAULT NULL,
   wfs_payload LONGTEXT DEFAULT NULL,
+  INDEX wfs_initiator_actor (wfs_initiator_actor),
   PRIMARY KEY(wfs_workflow_id)
 ) /*$wgDBTableOptions*/;

@@ -76,7 +76,9 @@ return [
 
 	'WorkflowsStateStore' => static function ( MediaWikiServices $services ) {
 		// For now, is hardcoded to DB store, but we might change this
-		return new DBStateStore( $services->getDBLoadBalancer(), $services->getHookContainer() );
+		return new DBStateStore(
+			$services->getDBLoadBalancer(), $services->getHookContainer(), $services->getActorNormalization()
+		);
 	},
 
 	'WorkflowSerializer' => static function ( MediaWikiServices $services ) {
