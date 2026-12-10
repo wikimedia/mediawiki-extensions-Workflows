@@ -12,6 +12,7 @@ use MediaWiki\Extension\Workflows\Storage\Event\Event;
 use MediaWiki\Extension\Workflows\Storage\WorkflowEventClassInflector;
 use MediaWiki\Extension\Workflows\Workflow;
 use MediaWiki\HookContainer\HookContainer;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\User;
 use Wikimedia\Rdbms\ILoadBalancer;
 
@@ -22,6 +23,8 @@ final class DBStateStore implements WorkflowStateStore {
 	private $lb;
 	/** @var HookContainer */
 	private $hookContainer;
+	/** @var ActorNormalization */
+	private $actorNormalization;
 	/** @var WorkflowEventClassInflector */
 	private $inflector;
 	/** @var WorkflowStateModel[] */
@@ -36,10 +39,14 @@ final class DBStateStore implements WorkflowStateStore {
 	/**
 	 * @param ILoadBalancer $loadBalancer
 	 * @param HookContainer $hookContainer
+	 * @param ActorNormalization $actorNormalization
 	 */
-	public function __construct( ILoadBalancer $loadBalancer, HookContainer $hookContainer ) {
+	public function __construct(
+		ILoadBalancer $loadBalancer, HookContainer $hookContainer, ActorNormalization $actorNormalization
+	) {
 		$this->lb = $loadBalancer;
 		$this->hookContainer = $hookContainer;
+		$this->actorNormalization = $actorNormalization;
 		$this->inflector = new WorkflowEventClassInflector();
 	}
 
@@ -71,7 +78,9 @@ final class DBStateStore implements WorkflowStateStore {
 	 * @inheritDoc
 	 */
 	public function initiatedByUser( User $user ): WorkflowStateStore {
-		$this->conditions['wfs_initiator'] = $user->getId();
+		$actorId = $this->actorNormalization->findActorId( $user, $this->lb->getConnection( DB_REPLICA ) );
+		// Users without an actor cannot have initiated a workflow; -1 never matches
+		$this->conditions['wfs_initiator_actor'] = $actorId ?? -1;
 		return $this;
 	}
 
@@ -256,6 +265,7 @@ final class DBStateStore implements WorkflowStateStore {
 	 */
 	private function updateModel( DBStateModel $model ) {
 		$db = $this->lb->getConnection( DB_PRIMARY );
+		$model->resolveInitiatorActor( $this->actorNormalization, $db );
 		$res = $db->update(
 			static::TABLE,
 			$model->serialize(),
@@ -276,6 +286,7 @@ final class DBStateStore implements WorkflowStateStore {
 	 */
 	private function insertModel( DBStateModel $model ) {
 		$db = $this->lb->getConnection( DB_PRIMARY );
+		$model->resolveInitiatorActor( $this->actorNormalization, $db );
 		$res = $db->insert(
 			static::TABLE,
 			$model->serialize(),

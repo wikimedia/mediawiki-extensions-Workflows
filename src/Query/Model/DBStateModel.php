@@ -16,7 +16,10 @@ use MediaWiki\Extension\Workflows\Storage\Event\WorkflowStarted;
 use MediaWiki\Extension\Workflows\Storage\Event\WorkflowUnAborted;
 use MediaWiki\Extension\Workflows\Storage\WorkflowEventClassInflector;
 use MediaWiki\Extension\Workflows\Workflow;
+use MediaWiki\User\ActorNormalization;
+use MediaWiki\User\UserIdentity;
 use stdClass;
+use Wikimedia\Rdbms\IDatabase;
 
 final class DBStateModel implements WorkflowStateModel {
 
@@ -30,6 +33,10 @@ final class DBStateModel implements WorkflowStateModel {
 	private $lastEvent;
 	/** @var int|null */
 	private $initiator;
+	/** @var int */
+	private $initiatorActor;
+	/** @var UserIdentity|null Initiator whose actor ID is not resolved yet */
+	private $unresolvedInitiator = null;
 	/** @var string */
 	private $started;
 	/** @var string */
@@ -52,7 +59,8 @@ final class DBStateModel implements WorkflowStateModel {
 			(int)$row->wfs_initiator,
 			explode( '|', $row->wfs_assignees ),
 			$row->wfs_touched,
-			$row->wfs_payload
+			$row->wfs_payload,
+			(int)$row->wfs_initiator_actor
 		);
 	}
 
@@ -65,10 +73,11 @@ final class DBStateModel implements WorkflowStateModel {
 	 * @param array $assignees
 	 * @param string|null $touched
 	 * @param string|array|null $payload
+	 * @param int $initiatorActor
 	 */
 	public function __construct(
 		WorkflowId $workflowId, $state, $lastEvent, $started,
-		$initiator = null, $assignees = [], $touched = null, $payload = []
+		$initiator = null, $assignees = [], $touched = null, $payload = [], $initiatorActor = 0
 	) {
 		$this->inflector = new WorkflowEventClassInflector();
 
@@ -76,6 +85,7 @@ final class DBStateModel implements WorkflowStateModel {
 		$this->state = $state;
 		$this->lastEvent = $lastEvent !== null ? $this->inflector->typeToClassName( $lastEvent ) : null;
 		$this->initiator = $initiator;
+		$this->initiatorActor = $initiatorActor;
 		$this->assignees = $assignees;
 		$this->started = $started;
 		$this->touched = $touched;
@@ -134,6 +144,28 @@ final class DBStateModel implements WorkflowStateModel {
 	}
 
 	/**
+	 * @return int
+	 */
+	public function getInitiatorActor(): int {
+		return $this->initiatorActor;
+	}
+
+	/**
+	 * Resolve the actor ID of an initiator set by an event, must be called before serializing
+	 *
+	 * @param ActorNormalization $actorNormalization
+	 * @param IDatabase $dbw
+	 */
+	public function resolveInitiatorActor( ActorNormalization $actorNormalization, IDatabase $dbw ) {
+		if ( !$this->unresolvedInitiator ) {
+			return;
+		}
+		$this->initiatorActor = $this->unresolvedInitiator->isRegistered() ?
+			$actorNormalization->acquireActorId( $this->unresolvedInitiator, $dbw ) : 0;
+		$this->unresolvedInitiator = null;
+	}
+
+	/**
 	 * @inheritDoc
 	 */
 	public function serialize(): array {
@@ -142,6 +174,7 @@ final class DBStateModel implements WorkflowStateModel {
 			'wfs_state' => $this->state,
 			'wfs_last_event' => $this->inflector->classNameToType( $this->lastEvent ),
 			'wfs_initiator' => $this->initiator ?? null,
+			'wfs_initiator_actor' => $this->initiatorActor,
 			'wfs_assignees' => implode( '|', $this->assignees ),
 			'wfs_started' => $this->started,
 			'wfs_touched' => $this->touched,
@@ -163,6 +196,7 @@ final class DBStateModel implements WorkflowStateModel {
 		if ( $event instanceof WorkflowStarted ) {
 			$this->state = Workflow::STATE_RUNNING;
 			$this->initiator = $event->getActor()->getId();
+			$this->unresolvedInitiator = $event->getActor();
 			$context = $event->getContextData();
 			$this->payload['context'] = $context;
 		}

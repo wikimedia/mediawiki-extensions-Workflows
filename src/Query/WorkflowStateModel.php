@@ -38,6 +38,11 @@ interface WorkflowStateModel {
 	public function getInitiator(): ?int;
 
 	/**
+	 * @return int Actor ID of the initiator, 0 if unknown
+	 */
+	public function getInitiatorActor(): int;
+
+	/**
 	 * @return string
 	 */
 	public function getState(): string;

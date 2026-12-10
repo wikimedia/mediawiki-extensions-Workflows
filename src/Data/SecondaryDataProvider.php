@@ -109,15 +109,15 @@ class SecondaryDataProvider implements ISecondaryDataProvider {
 	}
 
 	/**
-	 * @param int|null $initiatorId
+	 * @param int|null $initiatorActorId
 	 * @return string
 	 */
-	private function formatInitiator( $initiatorId ): string {
-		if ( !$initiatorId ) {
+	private function formatInitiator( $initiatorActorId ): string {
+		if ( !$initiatorActorId ) {
 			return '';
 		}
 
-		$user = $this->userFactory->newFromId( (int)$initiatorId );
+		$user = $this->userFactory->newFromActorId( (int)$initiatorActorId );
 		if ( !$user instanceof User || !$user->isRegistered() ) {
 			return '';
 		}

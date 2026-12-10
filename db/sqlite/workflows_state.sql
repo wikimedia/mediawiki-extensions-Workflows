@@ -7,9 +7,12 @@ CREATE TABLE /*_*/workflows_state (
   wfs_state BLOB NOT NULL,
   wfs_last_event BLOB NOT NULL,
   wfs_initiator INTEGER DEFAULT NULL,
+  wfs_initiator_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   wfs_assignees CLOB DEFAULT NULL,
   wfs_touched BLOB DEFAULT NULL,
   wfs_started BLOB DEFAULT NULL,
   wfs_payload CLOB DEFAULT NULL,
   PRIMARY KEY(wfs_workflow_id)
 );
+
+CREATE INDEX wfs_initiator_actor ON /*_*/workflows_state (wfs_initiator_actor);
