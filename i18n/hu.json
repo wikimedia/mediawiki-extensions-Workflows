@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Karmantomi",
+			"Koko1998",
 			"Krisztina"
 		]
 	},
@@ -197,7 +198,7 @@
 	"workflows-ui-editor-inspector-properties": "Tulajdonságok",
 	"workflows-ui-editor-inspector-properties-additional-name": "Név",
 	"workflows-ui-editor-inspector-properties-additional-value": "Érték",
-	"workflows-ui-editor-inspector-activity-custom-form-title": "Egyedi űrlap tevékenység",
+	"workflows-ui-editor-inspector-activity-custom-form-title": "Egyedi űrlap",
 	"workflows-ui-editor-inspector-activity-custom-form-form-to-use": "Használandó űrlap",
 	"workflows-ui-editor-inspector-activity-custom-form-form-type": "Űrlap típusa",
 	"workflows-ui-editor-inspector-activity-custom-form-form-type-on-wiki": "On-wiki űrlap",
@@ -207,7 +208,7 @@
 	"workflows-ui-editor-inspector-name": "Név",
 	"workflows-ui-editor-inspector-activity-send-mail-property-recipient": "Címzett",
 	"workflows-ui-editor-inspector-activity-send-mail-property-subject": "Tárgy",
-	"workflows-ui-editor-inspector-activity-user-feedback-title": "Felhasználói visszajelzés tevékenység",
+	"workflows-ui-editor-inspector-activity-user-feedback-title": "\"Felhasználói visszajelzés\" tevékenység",
 	"workflows-ui-editor-inspector-activity-user-activity-property-assigned_user": "Hozzárendelt felhasználó",
 	"workflows-ui-editor-inspector-activity-user-activity-property-instructions": "Útmutatók",
 	"workflows-ui-editor-inspector-activity-user-activity-property-due_date": "Határidő",
@@ -218,7 +219,7 @@
 	"workflows-ui-editor-inspector-activity-set-template-param-property-user": "Felhasználó",
 	"workflows-ui-editor-inspector-activity-set-template-param-property-minor": "Kisebb változat?",
 	"workflows-ui-editor-inspector-activity-set-template-param-property-comment": "Hozzászólás",
-	"workflows-ui-editor-inspector-activity-group-feedback-title": "Csoportos visszajelzés tevékenység",
+	"workflows-ui-editor-inspector-activity-group-feedback-title": "\"Csoportos visszajelzés\" tevékenység",
 	"workflows-ui-editor-inspector-activity-group-feedback-property-assignment-type": "Hozzárendelés típusa",
 	"workflows-ui-editor-inspector-activity-group-feedback-property-assignment-type-group-assignment": "Csoport hozzárendelés",
 	"workflows-ui-editor-inspector-activity-group-feedback-property-assigned_users": "Hozzárendelt felhasználók",
