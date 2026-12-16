@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"workflows-global-action-overview": "کم دی چال",
@@ -18,6 +19,8 @@
 	"workflows-ui-editor-inspector-properties-additional-name": "ناں",
 	"workflows-ui-editor-inspector-properties-additional-value": "قدر",
 	"workflows-ui-editor-inspector-name": "ناں",
+	"workflows-ui-editor-inspector-activity-group-feedback-property-assigned_group": "سونپیا ڳیا ورتکار گروہ",
+	"workflows-ui-editor-inspector-activity-group-vote-property-assigned_group": "سونپیا ڳیا ورتکار گروہ",
 	"workflows-ui-editor-inspector-id": "آئی ڈی",
 	"workflows-editor-editor-dialog-save-action-save": "بچاؤ",
 	"workflows-editor-editor-dialog-save-action-cancel": "منسوخ",
