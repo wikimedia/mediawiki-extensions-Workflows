@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"workflows-global-action-overview": "کم دی چال",
@@ -27,5 +28,7 @@
 	"workflows-ui-meta-noworkflows-yes": "جیا",
 	"workflows-ui-meta-noworkflows-no": "کو",
 	"workflows-uto-type-label": "کم دی چال",
-	"workflows-uto-type-item-label": "کم دی چال"
+	"workflows-uto-type-item-label": "کم دی چال",
+	"workflows-ui-editor-inspector-activity-group-feedback-property-assigned_group": "سونپیا ڳیا ورتکار گروہ",
+	"workflows-ui-editor-inspector-activity-group-vote-property-assigned_group": "سونپیا ڳیا ورتکار گروہ"
 }
