@@ -9,6 +9,7 @@
 	},
 	"logentry-ext-workflows-uservote-signed-yes": "رأی کاربر: $1 پس از تأیید هویت، رأی «بله» را در صفحهٔ $3 {{GENDER:$2|ثبت کرد}}",
 	"logentry-ext-workflows-uservote-signed-no": "رأی کاربر: $1 پس از تأیید هویت، رأی «خیر» را در صفحهٔ $3 {{GENDER:$2|ثبت کرد}}",
+	"workflows-user-vote-action-invalid": "کنش نامعتبر است یا مشخص نشده",
 	"workflows-collect-data-form-instructions": "دستورالعمل",
 	"workflows-collect-data-form-username": "کاربر",
 	"workflows-activity-history-vote-result-yes": "تأییدشده",
