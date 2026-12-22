@@ -42,5 +42,6 @@
 	"workflows-ui-action-edit-triggers": "ویرایش",
 	"logentry-ext-workflows-uservote-signed-yes": "رأی کاربر: $1 پس از تأیید هویت، رأی «بله» را در صفحهٔ $3 {{GENDER:$2|ثبت کرد}}",
 	"logentry-ext-workflows-uservote-signed-no": "رأی کاربر: $1 پس از تأیید هویت، رأی «خیر» را در صفحهٔ $3 {{GENDER:$2|ثبت کرد}}",
-	"workflows-sign-activity-invalid-request-title": "درخواست نامعتبر"
+	"workflows-sign-activity-invalid-request-title": "درخواست نامعتبر",
+	"workflows-user-vote-action-invalid": "کنش نامعتبر است یا مشخص نشده"
 }
